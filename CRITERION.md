@@ -1,6 +1,6 @@
 # PC-10662. Testing the absolute gap by weighted returns
 
-The criterion below uses closed walks in the given graph. It gives two-sided bounds with absolute constants, including for vertex probability matrices having eigenvalue \(-1\). The longest walks used have order \(B/g_B\), and the test can require exponentially small absolute errors in return sums. It is a global combinatorial criterion. For an illustration of the role of long returns, we also calculate explicit rates in three settings.
+This note is a partial result on PC-10662. Section 1 gives a trace-based test that applies to any finite mixing stochastic matrix \(F\) by restating the spectral-gap condition through weighted closed-walk return sums \(R_h = \operatorname{tr}(F^h)-1\) up to length \(h\) of order \(B/g_B\) with tolerance \(512^{-2(2B-1)}\); it is not a structural criterion directly in terms of graph topology and local vertex scattering probabilities, and the general criterion across metric quantum graphs in regimes (a)–(c) remains open. Sections 2–4 compute exact gap rates for specific explicit families (cycles joined at one high-degree Kirchhoff hub, and a sparse degree-4 de Bruijn-type nonexpander with chosen scattering), rather than regimes (a)–(c) in general.
 
 * At a Kirchhoff vertex of degree \(D\) joined to deterministic corridors of lengths \(m\) and \(m+1\) as in §2,
   \[
@@ -35,7 +35,7 @@ Write \(Q\) for the first passing scale. Then
 \]
 In particular the gap stays bounded below exactly when a single fixed scale \(q\) satisfies (2) for all sufficiently large graphs. For closing gaps, (3) determines the rate up to universal constants. Only \(n\) scalar return sums per scale enter the test. There is no restriction on degree, on local contraction factors, or on the lengths of deterministic stretches.
 
-Here is a self-contained power-sum estimate to handle cancellations. Suppose \(z_i\), \(1\le i\le n\), lie in the closed unit disk and one equals 1. Put \(p_j=\sum_i z_i^j\). Then
+To handle eigenvalue cancellations we use a power-sum lower bound from Turán's theory of power sums (P. Turán, *On a New Method of Analysis and Its Applications*, 1984): Turán's second theorem with unit coefficients applied to the powers \(n\) through \(2n-1\) yields the stronger classical bound \(\max_{n\le j<2n}|p_j| \ge 2(n/(8e(2n-1)))^n\). For completeness, we include below an elementary self-contained proof of the weaker bound \(K^{-n}\) (\(K=512\)), which suffices for (3). Suppose \(z_i\), \(1\le i\le n\), lie in the closed unit disk and one equals 1. Put \(p_j=\sum_i z_i^j\). Then
 \[
  M=\max_{n\le j<2n}|p_j|\ \ge K^{-n}.
  \tag{4}
